@@ -80,14 +80,19 @@ nav a{text-decoration:none;font-weight:800}
 .month::after{content:"";flex:1;height:2.5px;background:color-mix(in srgb,var(--line) 25%,transparent);border-radius:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
 .ev{background:var(--card);border:2.5px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column}
+.ev .ph{aspect-ratio:2/1;background:var(--soft);overflow:hidden;border-bottom:2.5px solid var(--line)}
+.ev .ph img{display:block;width:100%;height:100%;object-fit:cover}
 .ev .top{display:grid;grid-template-columns:auto minmax(0,1fr) 64px;align-items:center;gap:12px;padding:14px 16px;color:var(--dk)}
 .ev .date{background:#fff;border:2.5px solid var(--dk);border-radius:14px;text-align:center;padding:4px 10px;line-height:1.1;font-weight:800}
 .ev .date b{display:block;font:700 26px Fredoka,sans-serif}
 .ev .top h3{font-size:22px}
 .ev .ic{width:64px;height:64px;background:#fff;border:2.5px solid var(--dk);border-radius:18px;padding:8px}
 .ev .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
-.ev .minbox{border:2.5px dashed var(--line);border-radius:14px;padding:8px 12px;font-weight:700}
-.ev .minbox b{font:700 20px Fredoka,sans-serif;white-space:nowrap}
+.iban{border:2.5px dashed var(--line);border-radius:16px;padding:12px 14px;font-weight:700}
+.iban:empty{display:none}
+.pay{display:none;border:2.5px solid var(--line);border-radius:20px;padding:16px;margin-top:4px}.pay.on{display:block}.pay h3{margin:0 0 6px}.pay .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}.pay details{margin-top:12px}.pay summary{cursor:pointer;font-weight:700}
+.iban code{font:700 16px ui-monospace,monospace;overflow-wrap:anywhere}
+.iban button{min-height:36px;margin-left:8px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 14px Nunito,sans-serif;padding:0 12px;cursor:pointer}
 .ev .if{background:var(--soft);border-radius:16px;padding:10px 14px;font-weight:700}
 .ev .meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-weight:700;font-size:15px}
 .seats{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
@@ -152,7 +157,7 @@ footer .logo{font-size:30px}
         <a class="btn" href="#calendario">Vedi il calendario</a>
         <a class="btn alt" href="#la-tua-combo">Trova la tua combo</a>
       </div>
-      <p class="where">Sala a Zagarolo · massimo 20 persone a serata · donazione minima indicata su ogni serata</p>
+      <p class="where">Sala a Zagarolo · pochi posti a serata · si partecipa con una donazione</p>
     </div>
     <div class="stage" id="stage" aria-live="polite">
       <div class="pair">
@@ -168,8 +173,8 @@ footer .logo{font-size:30px}
 <section class="band why">
   <div class="in">
     <div><div class="eq">1 + 1 = 3</div><h3>Due cose insieme</h3><p>Ogni serata unisce un'attività creativa e un momento conviviale. Non serve saper fare niente: si impara lì.</p></div>
-    <div><div class="eq">tutte le età</div><h3>La tua fascia, o tutti insieme</h3><p>Ci sono combo pensate per bimbi e famiglie, ragazzi, adulti e senior, e serate aperte a tutti.</p></div>
-    <div><div class="eq">donazione minima</div><h3>La costruiamo insieme</h3><p>Ogni serata ha la sua donazione minima per prenotare il posto. Se vuoi, puoi lasciare di più.</p></div>
+    <div><div class="eq">aperto a tutti</div><h3>Una community, non una fascia d'età</h3><p>Le serate sono aperte a tutti. Quelle con i bimbi sono per le famiglie, quelle con spritz, sangria o vino sono 18+.</p></div>
+    <div><div class="eq">con una donazione</div><h3>La costruiamo insieme</h3><p>Si partecipa con una donazione che copre i materiali. Se vuoi, puoi lasciare di più.</p></div>
   </div>
 </section>
 
@@ -181,7 +186,7 @@ footer .logo{font-size:30px}
       <p>L'indirizzo preciso arriva con il messaggio di conferma.</p>
     </div>
     <ul class="facts">
-      <li><b>20</b>posti al massimo per serata, così c'è materiale e spazio per tutti</li>
+      <li><b>7-15</b>posti per serata, a seconda dell'attività: così c'è materiale e spazio per tutti</li>
       <li><b>2</b>serate a settimana: il venerdì sera e il sabato pomeriggio</li>
       <li><b>0</b>esperienza richiesta: ti spieghiamo tutto lì</li>
     </ul>
@@ -191,10 +196,10 @@ footer .logo{font-size:30px}
 <section class="band don" id="donazione">
   <div class="in">
     <div>
-      <h2>Quanto costa? C'è un minimo, il resto lo decidi tu.</h2>
-      <p>Combo Club vive delle donazioni di chi partecipa. Ogni serata nel calendario indica la <b>donazione minima a persona</b>: è quella richiesta per prenotare e avere il tuo posto. Se ti sei divertito e vuoi lasciare di più, è sempre benvenuto.</p>
+      <h2>Come si partecipa? Con una donazione.</h2>
+      <p>Combo Club vive delle donazioni di chi partecipa. Ogni serata ha una <b>donazione minima a persona</b>, che dipende da quanto costano i materiali: la vedi quando clicchi "Prenota". È quella richiesta per avere il tuo posto. Se vuoi lasciare di più, è sempre benvenuto.</p>
     </div>
-    <div class="big" aria-hidden="true">5 €+</div>
+    <div class="big" aria-hidden="true">♥</div>
   </div>
 </section>
 </div>
@@ -202,9 +207,9 @@ footer .logo{font-size:30px}
 <div class="view" id="v-calendario" hidden>
 <section class="band" id="eventi">
   <div class="in">
-    <h2>Il calendario, da gennaio a marzo</h2>
-    <p>Scegli una serata e prenota il tuo posto qui sotto. Sono massimo 20 persone a serata.</p>
-    <div class="filters" id="filters" role="group" aria-label="Filtra per età"></div>
+    <h2>Il calendario di gennaio e febbraio</h2>
+    <p>Scegli una serata e prenota il tuo posto qui sotto. I posti sono pochi e cambiano da serata a serata.</p>
+    <div class="filters" id="filters" hidden></div>
     <div id="cal"></div>
     <div class="month">Prossimamente</div>
     <p style="margin-top:-6px">Queste combo arrivano quando avremo cucina da campo e materiali. Lasciaci il nome e ti avvisiamo per primi.</p>
@@ -221,7 +226,7 @@ footer .logo{font-size:30px}
         <li><b>2</b>Ti confermiamo il posto su WhatsApp</li>
         <li><b>3</b>Vieni, crei, assaggi e lasci la tua donazione</li>
       </ol>
-      <p>Siamo al massimo 20 a serata, così c'è posto e materiale per tutti.</p>
+      <p>I posti sono pochi per ogni serata, così c'è spazio e materiale per tutti. La donazione minima la vedi qui quando scegli la serata.</p>
     </div>
     <form id="f" novalidate>
       <label for="fEv">Quale combo?<select id="fEv" name="evento" required></select></label>
@@ -229,23 +234,26 @@ footer .logo{font-size:30px}
       <div class="two">
         <label for="fNome">Nome e cognome<input id="fNome" name="nome" autocomplete="name" required></label>
         <label for="fTel">Cellulare<input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <label for="fMail">Email<input id="fMail" name="email" type="email" autocomplete="email" inputmode="email" required></label>
       </div>
       <div class="two">
         <label for="fPosti">Quanti siete?<select id="fPosti" name="posti"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
-        <label for="fEta">Fascia d'età<select id="fEta" name="eta"><option>Sotto i 14 (con un adulto)</option><option>14-17</option><option>18-25</option><option selected>26-45</option><option>46-59</option><option>60+</option><option>Gruppo misto</option></select></label>
+        <input type="hidden" id="fEta" name="eta" value="">
       </div>
-      <div><label for="fDon" id="fDonL">Donazione a persona (minimo 5 €)</label>
+      <div><label for="fDon" id="fDonL">Donazione a persona</label>
         <div class="amts" style="margin-top:6px">
           <button class="chip" type="button" data-amt="5" aria-pressed="true">5 €</button>
           <button class="chip" type="button" data-amt="8" aria-pressed="false">8 €</button>
           <button class="chip" type="button" data-amt="10" aria-pressed="false">10 €</button>
           <input id="fDon" name="donazione" type="number" min="5" step="1" value="5" style="width:7em" aria-label="Altro importo in euro">
         </div></div>
+      <div class="iban" id="iban"></div>
       <label for="fNote">Allergie o note (facoltativo)<textarea id="fNote" name="note"></textarea></label>
-      <label class="check" for="fPriv"><input id="fPriv" type="checkbox" required><span>Acconsento a essere ricontattato per la conferma del posto.</span></label>
+      <label class="check" for="fPriv"><input id="fPriv" type="checkbox" required><span>Acconsento a essere ricontattato via email o telefono per la conferma del posto.</span></label>
       <input id="fHp" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
       <p class="err" id="err" role="alert"></p>
       <button class="btn" type="submit" id="fGo">Prenota</button>
+      <div class="pay" id="pay" role="region" aria-label="Donazione"></div>
       <div class="done" id="done" role="status"></div>
     </form>
   </div>
@@ -258,12 +266,9 @@ footer .logo{font-size:30px}
     <div>
       <h2>Combo-metro</h2>
       <p>Tre tocchi e ti diciamo quale serata fa per te.</p>
-      <div class="q"><span>Quanti anni hai?</span><div class="chips" data-q="age">
-        <button class="chip" type="button" data-v="bimbi">Sotto i 14</button>
-        <button class="chip" type="button" data-v="ragazzi">14-25</button>
-        <button class="chip" type="button" data-v="adulti">26-45</button>
-        <button class="chip" type="button" data-v="adulti2">46-59</button>
-        <button class="chip" type="button" data-v="over">60+</button>
+      <div class="q"><span>Con chi vieni?</span><div class="chips" data-q="age">
+        <button class="chip" type="button" data-v="amici">Da solo/a o con amici</button>
+        <button class="chip" type="button" data-v="famiglie">Con i bimbi</button>
       </div></div>
       <div class="q"><span>Cosa ti fa venire l'acquolina?</span><div class="chips" data-q="food">
         <button class="chip" type="button" data-v="dolce">Dolci e caramelle</button>
@@ -301,7 +306,7 @@ footer .logo{font-size:30px}
         <label for="pAtt">Attività creativa<input id="pAtt" name="attivita" placeholder="es. Uncinetto"></label>
         <label for="pCibo">Da abbinare a…<input id="pCibo" name="abbinamento" placeholder="es. Cioccolata calda"></label>
       </div>
-      <label for="pPer">Per chi?<select id="pPer" name="per"><option>Per tutti</option><option>Bimbi e famiglie</option><option>Ragazzi 14-25</option><option>Adulti</option><option>Senior 60+</option></select></label>
+      <label for="pPer">Per chi?<select id="pPer" name="per"><option>Per tutti</option><option>Famiglie con bimbi</option><option>Solo adulti (18+)</option></select></label>
       <label for="pMsg">Feedback o dettagli<textarea id="pMsg" name="messaggio" placeholder="Cosa ti è piaciuto, cosa cambieresti, che giorno preferisci…"></textarea></label>
       <label for="pNome">Nome (facoltativo)<input id="pNome" name="nome" autocomplete="name"></label>
       <input id="pHp" name="sito_web2" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -317,7 +322,7 @@ footer .logo{font-size:30px}
 <footer class="band">
   <div class="in">
     <div class="logo">Combo Club</div>
-    <div>Laboratorio creativo · Zagarolo (RM)<br>Seguici su TikTok e Instagram (link in arrivo)</div>
+    <div>Laboratorio creativo · Zagarolo (RM)<br>Seguici su TikTok e Instagram (link in arrivo)<br><small>Foto delle attività: <a href="https://unsplash.com" rel="noopener">Unsplash</a></small></div>
   </div>
 </footer>
 
@@ -325,7 +330,9 @@ footer .logo{font-size:30px}
 {
 const API = 'https://script.google.com/macros/s/AKfycbyagNFB1Uyk2pMJT43v53-QfrrKXmK2G48HSvnuCocabdBcmudzh3bZ3ciRjRKRUbeVyQ/exec'; // indirizzo dello script Google (…/exec): quando c'è, le prenotazioni vanno nel foglio e i posti scalano per tutti
 const WA = ''; // numero WhatsApp di Combo Club, es. '393331234567' (facoltativo)
-const MAX = 20;
+const IBAN = 'IT31 U036 6901 6001 8711 3466 998'; // IBAN per le donazioni, es. 'IT60X0542811101000000123456'
+const INTESTATARIO = 'Emily Spano';
+const PAYPAL = 'ilcomboclub'; // nome PayPal.Me (es. 'comboclub' per paypal.me/comboclub): se c'è, compare il pulsante PayPal // nome e cognome dell'intestatario del conto
 const dk='#23314f',az='#9fd6fb',ac='#86e0d6',ve='#c3eaa6',ro='#ffbcd6',rod='#ff8db8',gi='#ffe9a8',li='#d9c8ff';
 const S=`stroke="${dk}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"`;
 const sv=b=>`<svg viewBox="0 0 120 120">${b}</svg>`;
@@ -359,23 +366,24 @@ const ART={
  crocchette:sv(`<ellipse cx="60" cy="92" rx="48" ry="12" fill="#fff" ${S}/>${[[36,70],[62,62],[86,74],[50,86],[76,88]].map(([x,y],i)=>`<rect x="${x-16}" y="${y-10}" width="32" height="20" rx="10" fill="#e9b35a" transform="rotate(${i*17-20} ${x} ${y})" ${S}/>`).join('')}`)
 };
 /* fasce */
-const AGE={bimbi:['Bimbi e famiglie',ve],ragazzi:['Ragazzi 14-25',az],adulti:['Adulti 18+',ro],over:['Senior 60+',ac],tutti:['Per tutti',gi]};
+const AGE={tutti:['Aperta a tutti',az],famiglie:['Famiglie con bimbi',ve],adulti:['18+',ro]};
 /* pres = posti già presi (i primi 5 di partenza) */
+const FINO='2027-02-15'; // le serate dopo questa data restano pronte ma non si vedono
 const EV=[
- {id:'puzzle',d:'2027-01-29',ora:'20:00-22:30',t:'Gara di puzzle + Muffin',a:'puzzle',b:'muffin',age:'tutti',if:'Se ti piace vincere e ancora di più mangiare muffin: 3 squadre, 3 puzzle, un solo podio.',pres:5,min:5,food:'dolce',vibe:'giocare',r:[12,99]},
- {id:'disegni',d:'2027-01-30',ora:'16:00-18:00',t:'Disegni per famiglie + Caramelle',a:'disegni',b:'caramelle',age:'bimbi',if:'Se hai tra 4 e 10 anni e un genitore da far disegnare con te, il sabato pomeriggio è vostro.',pres:5,min:5,food:'dolce',vibe:'colorare',r:[3,12]},
- {id:'giochi',d:'2027-02-05',ora:'20:30-23:00',t:'Giochi da tavolo + Spritz',a:'dado',b:'spritz',age:'adulti',if:'Se hai tra 25 e 45 anni, ami gli spritz e non perdi mai a Uno, iscriviti qui.',pres:5,min:5,food:'aperitivo',vibe:'giocare',r:[18,50]},
- {id:'perline',d:'2027-02-06',ora:'16:00-18:00',t:'Perline da stirare + Crocchette',a:'perline',b:'crocchette',age:'bimbi',if:'Se hai tra 6 e 13 anni e vuoi crearti il tuo portachiavi pixel, il ferro lo maneggiano i grandi.',pres:5,min:5,food:'salato',vibe:'creare',r:[6,13]},
- {id:'skincare',d:'2027-02-12',ora:'20:00-22:30',t:'Serata acqua e sapone: Skincare + Detox',a:'skincare',b:'detox',age:'adulti',if:'Se il venerdì sogni maschera viso, chiacchiere e un centrifugato, porta un\'amica.',pres:5,min:5,food:'leggero',vibe:'relax',r:[18,60]},
- {id:'tela',d:'2027-02-13',ora:'19:00-21:30',t:'Pittura su tela + Poesia',a:'tela',b:'poesia',age:'adulti',if:'Vigilia di San Valentino: se dipingi meglio di quanto scrivi, qualcuno leggerà poesie per te.',pres:5,min:5,food:'aperitivo',vibe:'colorare',r:[16,99]},
- {id:'braccialetti',d:'2027-02-17',ora:'16:30-18:30',t:'Braccialetti + Candele e relax',a:'braccialetti',b:'candela',age:'over',if:'Se hai più di 60 anni e ti piace creare con calma, tra candele e musica soffusa.',pres:5,min:5,food:'leggero',vibe:'relax',r:[55,99]},
- {id:'karaoke',d:'2027-02-19',ora:'20:30-23:00',t:'Karaoke + M&M\'s',a:'karaoke',b:'mm',age:'ragazzi',if:'Se hai tra 14 e 25 anni e conosci tutte le parole di Sanremo, prendi il microfono.',pres:5,min:5,food:'dolce',vibe:'festa',r:[14,25]},
- {id:'pongo',d:'2027-02-26',ora:'20:30-23:00',t:'Pongo + Sangria',a:'pongo',b:'sangria',age:'adulti',if:'Se da piccolo ti sgridavano per il pongo sul tappeto, ora puoi farlo con una sangria in mano.',pres:5,min:5,food:'aperitivo',vibe:'creare',r:[18,99]},
- {id:'pigiama',d:'2027-02-27',ora:'20:00-23:30',t:'Pigiama party + Film',a:'pigiama',b:'film',age:'ragazzi',if:'Se hai tra 14 e 25 anni: porta coperta e cuscino, pigiama obbligatorio.',pres:5,min:5,food:'salato',vibe:'relax',r:[14,25]},
- {id:'book',d:'2027-03-05',ora:'20:30-22:30',t:'Book club + Vino',a:'libro',b:'vino',age:'adulti',if:'Se leggi a letto finché crolli e vuoi parlarne con qualcuno, il primo libro lo scegliamo insieme.',pres:5,min:5,food:'aperitivo',vibe:'relax',r:[25,99]}
-];
+ {id:'disegni',d:'2027-01-16',ora:'16:00-18:00',t:'Disegni per famiglie + Caramelle',a:'disegni',b:'caramelle',age:'famiglie',if:'Se hai un bimbo, di qualsiasi età, e voglia di disegnare insieme a lui: il sabato pomeriggio è vostro.',max:12,pres:3,min:5,food:'dolce',vibe:'colorare',r:[0,99]},
+ {id:'tela',d:'2027-01-22',ora:'20:00-22:30',t:'Pittura su tela + Vino',a:'tela',b:'vino',age:'adulti',if:'Se hai sempre voluto dipingere ma ti serve un bicchiere di coraggio: tela bianca, colori e un calice di vino.',max:10,pres:3,min:10,food:'aperitivo',vibe:'colorare',r:[30,50]},
+ {id:'giochi',d:'2027-02-05',ora:'20:30-23:00',t:'Giochi da tavolo + Spritz',a:'dado',b:'spritz',age:'adulti',if:'Se ami gli spritz e non perdi mai a Uno, iscriviti qui.',max:12,pres:3,min:10,food:'aperitivo',vibe:'giocare',r:[30,50]},
+ {id:'perline',d:'2027-02-06',ora:'16:00-18:00',t:'Perline da stirare + Crocchette',a:'perline',b:'crocchette',age:'famiglie',if:'Se tuo figlio sogna un portachiavi pixel: i bimbi infilano le perline, il ferro lo maneggiano i grandi.',max:10,pres:3,min:5,food:'salato',vibe:'creare',r:[0,99]},
+ {id:'pongo',d:'2027-02-12',ora:'20:30-23:00',t:'Pongo + Sangria',a:'pongo',b:'sangria',age:'adulti',if:'Se da piccolo ti sgridavano per il pongo sul tappeto, ora puoi farlo con una sangria in mano.',max:12,pres:3,min:5,food:'aperitivo',vibe:'creare',r:[30,50]},
+ {id:'puzzle',d:'2027-02-13',ora:'20:00-22:30',t:'Gara di puzzle + Muffin',a:'puzzle',b:'muffin',age:'tutti',if:'Se ti piace vincere e ancora di più mangiare muffin: squadre da 4, un puzzle a testa, un solo podio.',max:10,pres:3,min:5,food:'dolce',vibe:'giocare',r:[18,30]},
+ {id:'braccialetti',d:'2027-02-17',ora:'16:30-18:30',t:'Braccialetti + Candele e relax',a:'braccialetti',b:'candela',age:'tutti',if:'Se ti piace creare con calma, tra candele, tisana e musica soffusa. Il mercoledì pomeriggio.',max:10,pres:3,min:5,food:'leggero',vibe:'relax',r:[50,99]},
+ {id:'karaoke',d:'2027-02-19',ora:'20:30-23:00',t:'Karaoke + M&M\'s',a:'karaoke',b:'mm',age:'tutti',if:'Se conosci tutte le parole di Sanremo, prendi il microfono.',max:15,pres:4,min:5,food:'dolce',vibe:'festa',r:[18,30]},
+ {id:'skincare',d:'2027-02-26',ora:'20:00-22:30',t:'Serata acqua e sapone: Skincare + Detox',a:'skincare',b:'detox',age:'tutti',if:'Se il venerdì sogni maschera viso, chiacchiere e un centrifugato, porta un\'amica.',max:7,pres:2,min:10,food:'leggero',vibe:'relax',r:[18,30]},
+ {id:'pigiama',d:'2027-02-27',ora:'20:00-23:30',t:'Pigiama party + Film',a:'pigiama',b:'film',age:'tutti',if:'Porta coperta e cuscino: pigiama obbligatorio, popcorn offerti.',max:15,pres:4,min:5,food:'salato',vibe:'relax',r:[18,30]},
+ {id:'book',d:'2027-03-05',ora:'20:30-22:30',t:'Book club + Vino',a:'libro',b:'vino',age:'adulti',if:'Se leggi a letto finché crolli e vuoi parlarne con qualcuno: il primo libro lo scegliamo insieme.',max:12,pres:3,min:10,food:'aperitivo',vibe:'relax',r:[50,99]}
+].filter(e=>e.d<=FINO);
 const SOON=[
- {id:'ceramica',t:'Ceramica + Pizza',a:'ceramica',b:'pizza',age:'adulti',if:'Se vuoi tornare a casa con la tua tazza fatta a mano e la pancia piena.'},
+ {id:'ceramica',t:'Ceramica + Pizza',a:'ceramica',b:'pizza',age:'tutti',if:'Se vuoi tornare a casa con la tua tazza fatta a mano e la pancia piena.'},
  {id:'quizpasta',t:'Quiz night + Pasta',a:'quiz',b:'pasta',age:'tutti',if:'Se sai la capitale dell\'Australia e il tempo di cottura delle penne.'},
  {id:'pastamusica',t:'Pasta + Musica italiana',a:'pasta',b:'musica',age:'tutti',if:'Se stendi la sfoglia cantando Battisti, questa è la tua sera.'}
 ];
@@ -393,8 +401,9 @@ const up=EV.filter(e=>day(e.d)>=today);
 let mine={};try{mine=JSON.parse(localStorage.getItem('comboBooked')||'{}')}catch(e){}
 let srv={};
 const minOf=e=>e.min||5;
-const taken=e=>Math.min(MAX,e.pres+(srv[e.id]|0)+(API?0:(mine[e.id]|0)));
-const free=e=>MAX-taken(e);
+const maxOf=e=>e.max||10;
+const taken=e=>Math.min(maxOf(e),e.pres+(srv[e.id]|0)+(API?0:(mine[e.id]|0)));
+const free=e=>maxOf(e)-taken(e);
 
 /* hero */
 let hi=0;
@@ -405,17 +414,19 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const hTimer=setInte
 
 /* calendario */
 let filt='tutte';
-const FL=[['tutte','Tutte'],['bimbi','Bimbi e famiglie'],['ragazzi','Ragazzi'],['adulti','Adulti'],['over','Senior 60+'],['tutti','Per tutti']];
+const FL=[];
 $('filters').innerHTML=FL.map(([v,l])=>`<button class="chip" type="button" data-f="${v}" aria-pressed="${v===filt}">${l}</button>`).join('');
-const ok=e=>filt==='tutte'||e.age===filt||e.age==='tutti';
+const ok=e=>filt==='tutte'||e.age===filt;
+/* foto attività: Unsplash (licenza libera). Se non si caricano, la card resta senza foto */
+const PH={puzzle:'1591040092219-081fb773589c',disegni:'1761403948893-c6438c52925a',giochi:'1500995617113-cf789362a3e1',perline:'1633459653250-1883991e68c1',skincare:'1596755389378-c31d21fd1273',tela:'1541961017774-22349e4a1262',braccialetti:'1646070107254-3713cec279c1',karaoke:'1780424588938-ca3414afc1ff',pongo:'1579018024219-fa9694ca5698',pigiama:'1770597105062-648a2fbfa052',book:'1626437513709-7ed95e5d0008',ceramica:'1597696929736-6d13bed8e6a8'};
+const phHtml=e=>PH[e.id]?`<div class="ph"><img src="https://images.unsplash.com/photo-${PH[e.id]}?w=720&h=360&fit=crop&auto=format&q=70" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:'';
 const card=e=>{const f=fmt(e.d),[al,ac2]=AGE[e.age],n=free(e),tk=taken(e);
- return `<article class="ev"><div class="top" style="background:${ac2}"><div class="date">${f.w}<b>${f.g}</b>${f.m}</div><h3>${esc(e.t)}</h3><div class="ic">${ART[e.b]}</div></div>
+ return `<article class="ev"><div class="top" style="background:${ac2}"><div class="date">${f.w}<b>${f.g}</b>${f.m}</div><h3>${esc(e.t)}</h3><div class="ic">${ART[e.b]}</div></div>${phHtml(e)}
  <div class="body"><span class="age" style="background:${ac2}">${al}</span><div class="if">${esc(e.if)}</div>
  <div class="meta"><span>${e.ora}</span><span>Sala Zagarolo</span></div>
- <div class="minbox">Donazione minima per prenotare: <b>${minOf(e)} €</b> a persona</div>
- <div class="seats" role="img" aria-label="${tk} posti prenotati su ${MAX}">${Array.from({length:MAX},(_,i)=>`<i class="${i<tk?'on':''}"></i>`).join('')}</div>
- <div class="foot"><span class="left ${n<=5?'hot':''}">${n===0?'Tutto esaurito':n<=5?'Ultimi '+n+' posti!':n+' posti liberi su '+MAX}</span>${n?`<a class="btn" href="#calendario" data-book="${e.id}">Prenota</a>`:'<button class="btn" disabled>Esaurito</button>'}</div></div></article>`};
-const soonCard=e=>{const[al,ac2]=AGE[e.age];return `<article class="ev"><div class="top" style="background:${ac2}"><div class="date">data<b>?</b>presto</div><h3>${esc(e.t)}</h3><div class="ic">${ART[e.b]}</div></div><div class="body"><span class="age" style="background:${ac2}">${al}</span><div class="if">${esc(e.if)}</div><div class="foot"><span class="left">Data da definire</span><a class="btn alt" href="#calendario" data-book="${e.id}">Avvisami</a></div></div></article>`};
+ <div class="seats" role="img" aria-label="${tk} posti prenotati su ${maxOf(e)}" style="grid-template-columns:repeat(${maxOf(e)},minmax(0,1fr))">${Array.from({length:maxOf(e)},(_,i)=>`<i class="${i<tk?'on':''}"></i>`).join('')}</div>
+ <div class="foot"><span class="left ${n<=3?'hot':''}">${n===0?'Tutto esaurito':n<=3?'Ultimi '+n+' posti!':n+' posti liberi su '+maxOf(e)}</span>${n?`<a class="btn" href="#calendario" data-book="${e.id}">Prenota</a>`:'<button class="btn" disabled>Esaurito</button>'}</div></div></article>`};
+const soonCard=e=>{const[al,ac2]=AGE[e.age];return `<article class="ev"><div class="top" style="background:${ac2}"><div class="date">data<b>?</b>presto</div><h3>${esc(e.t)}</h3><div class="ic">${ART[e.b]}</div></div>${phHtml(e)}<div class="body"><span class="age" style="background:${ac2}">${al}</span><div class="if">${esc(e.if)}</div><div class="foot"><span class="left">Data da definire</span><a class="btn alt" href="#calendario" data-book="${e.id}">Avvisami</a></div></div></article>`};
 const renderEv=()=>{
  const l=up.filter(ok);const by={};l.forEach(e=>(by[fmt(e.d).M]??=[]).push(e));
  $('cal').innerHTML=l.length?Object.entries(by).map(([m,es])=>`<div class="month">${m}</div><div class="grid">${es.map(card).join('')}</div>`).join(''):'<p>Nessuna serata in arrivo per questa fascia: torna presto!</p>';
@@ -434,13 +445,12 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('[data-book]');
 
 /* combo-metro */
 const ans={};
-const AGEMAP={bimbi:['bimbi','tutti'],ragazzi:['ragazzi','tutti'],adulti:['adulti','tutti'],adulti2:['adulti','tutti'],over:['over','tutti','adulti']};
-const AGEN={bimbi:9,ragazzi:20,adulti:35,adulti2:52,over:68};
+const AGEMAP={famiglie:['famiglie'],amici:['tutti','adulti']};
 const renderMatch=()=>{
  if(!Object.keys(ans).length){$('match').innerHTML=`<span class="tag">In attesa</span><h3>La tua combo ti aspetta</h3><p>Rispondi alle domande qui accanto: il Combo-metro si accende mentre scegli.</p><div class="meter"><i style="width:4%"></i></div>`;return}
  let best=null,bs=-99;
  for(const e of up){if(!free(e))continue;let s=0;
-  if(ans.age){if(AGEMAP[ans.age].includes(e.age)){s+=3;const a=AGEN[ans.age];if(a>=e.r[0]&&a<=e.r[1])s+=1}else s-=6}
+  if(ans.age){if(AGEMAP[ans.age].includes(e.age))s+=2;else s-=6}
   if(ans.food===e.food)s+=2;if(ans.vibe===e.vibe)s+=2;
   if(s>bs){bs=s;best=e}}
  if(!best){$('match').innerHTML='<h3>Nuove combo in arrivo</h3><p>Le serate in calendario sono piene: lasciaci il nome per le prossime.</p>';return}
@@ -456,9 +466,11 @@ document.querySelectorAll('.finder [data-q]').forEach(g=>g.addEventListener('cli
 /* form */
 const fillSel=()=>{const cur=$('fEv').value;$('fEv').innerHTML='<option value="">Scegli…</option><optgroup label="In calendario">'+up.map(e=>{const f=fmt(e.d),n=free(e);return `<option value="${e.id}" ${n?'':'disabled'}>${f.w} ${f.g} ${f.m} · ${esc(e.t)}${n?'':' (esaurito)'}</option>`}).join('')+'</optgroup><optgroup label="Avvisami quando c\'è la data">'+SOON.map(e=>`<option value="${e.id}">${esc(e.t)}</option>`).join('')+'</optgroup>';$('fEv').value=cur};
 const showLeft=()=>{const e=EV.find(x=>x.id===$('fEv').value),s=SOON.find(x=>x.id===$('fEv').value);
- $('fLeft').textContent=e?`${free(e)} posti liberi su ${MAX}`:s?'Data da definire: ti scriviamo appena è in calendario.':'';
- $('fGo').textContent=s?'Avvisami':'Prenota';
+ $('fLeft').textContent=e?`${free(e)} posti liberi su ${maxOf(e)}`:s?'Data da definire: ti scriviamo appena è in calendario.':'';
+ $('fGo').textContent=s?'Avvisami':'Vai alla donazione';$('fGo').style.display='';$('pay').classList.remove('on');$('pay').textContent='';
  const m=e?minOf(e):5;$('fDonL').textContent=s?'Donazione a persona (la trovi indicata quando c\'è la data)':`Donazione a persona (minimo ${m} €)`;
+ const ib=$('iban');ib.textContent='';
+ if(e){ib.textContent=`Donazione minima per questa serata: ${m} € a persona. La fai subito dopo, nell'ultimo passo della prenotazione.`}
  $('fDon').min=m;if(Number($('fDon').value)<m)$('fDon').value=m;
  document.querySelectorAll('[data-amt]').forEach((b,i)=>{const v=m+[0,3,5][i];b.dataset.amt=v;b.textContent=v+' €';b.setAttribute('aria-pressed',String(v)===$('fDon').value)})};
 fillSel();showLeft();
@@ -469,39 +481,59 @@ const renderAll=()=>{renderEv();fillSel();showLeft();renderMatch()};
 const sync=()=>API&&fetch(API).then(r=>r.json()).then(j=>{if(j&&j.counts){srv=j.counts;renderAll()}}).catch(()=>{});
 sync();
 const thanks=(title,text,link)=>{const d=$('done');d.classList.add('on');d.textContent='';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=text;d.append(h,p);if(link){const a=document.createElement('a');a.className='btn';a.textContent='Invia su WhatsApp';a.target='_blank';a.rel='noopener';a.href=link;d.append(a)}d.scrollIntoView({block:'nearest'})};
-const clear=()=>{['fNome','fTel','fNote'].forEach(i=>$(i).value='');$('fPriv').checked=false;showLeft()};
+const clear=()=>{['fNome','fTel','fMail','fNote'].forEach(i=>$(i).value='');$('fPriv').checked=false;showLeft()};
 $('f').addEventListener('submit',async ev=>{
  ev.preventDefault();
- const id=$('fEv').value,e=EV.find(x=>x.id===id),s=SOON.find(x=>x.id===id),nome=$('fNome').value.trim(),tel=$('fTel').value.trim(),don=Number($('fDon').value),posti=Number($('fPosti').value);
- const err=!(e||s)?'Scegli una combo.':!nome?'Scrivi il tuo nome.':tel.replace(/\D/g,'').length<8?'Controlla il numero di cellulare.':e&&posti>free(e)?`Restano solo ${free(e)} posti per questa serata.`:!(don>=(e?minOf(e):5))?`La donazione minima per questa serata è ${e?minOf(e):5} €.`:!$('fPriv').checked?'Serve il consenso per ricontattarti.':'';
+ const id=$('fEv').value,e=EV.find(x=>x.id===id),s=SOON.find(x=>x.id===id),nome=$('fNome').value.trim(),tel=$('fTel').value.trim(),mail=$('fMail').value.trim(),don=Number($('fDon').value),posti=Number($('fPosti').value);
+ const err=!(e||s)?'Scegli una combo.':!nome?'Scrivi il tuo nome.':tel.replace(/\D/g,'').length<8?'Controlla il numero di cellulare.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)?'Controlla l\'indirizzo email.':e&&posti>free(e)?`Restano solo ${free(e)} posti per questa serata.`:!(don>=(e?minOf(e):5))?`La donazione minima per questa serata è ${e?minOf(e):5} €.`:!$('fPriv').checked?'Serve il consenso per ricontattarti.':'';
  $('err').textContent=err;if(err)return;
  if(API){
-  const go=$('fGo');go.disabled=true;go.textContent='Invio…';
+  const invia=async(metodo,btn)=>{
+  const go=btn||$('fGo');go.disabled=true;const tx=go.textContent;go.textContent='Invio…';
   try{
-   const r=await fetch(API,{method:'POST',body:JSON.stringify({tipo:e?'prenotazione':'avvisami',evento:id,nome,tel,posti,eta:$('fEta').value,donazione:don,note:$('fNote').value.trim(),hp:$('fHp').value})});
+   const r=await fetch(API,{method:'POST',body:JSON.stringify({tipo:e?'prenotazione':'avvisami',evento:id,titolo:(e||s).t,quando:e?(()=>{const f=fmt(e.d);return `${f.w} ${f.g} ${f.m}, ${e.ora}`})():'data da definire',minimo:e?minOf(e):'',nome,tel,email:mail,posti,eta:$('fEta').value,donazione:don,metodo:metodo||'',note:$('fNote').value.trim(),hp:$('fHp').value})});
    const j=await r.json();
    if(j.counts){srv=j.counts;renderAll()}
-   if(!j.ok){$('err').textContent=j.error==='pieno'?(j.left?`Restano solo ${j.left} posti per questa serata.`:'Questa serata è appena andata esaurita.'):'Qualcosa non va, controlla i dati e riprova.';return}
+   if(!j.ok){$('err').textContent=j.error==='pieno'?(j.left?`Restano solo ${j.left} posti per questa serata.`:'Questa serata è appena andata esaurita.'):'Qualcosa non va, controlla i dati e riprova.';$('err').scrollIntoView({block:'nearest'});return}
    const nm=nome.split(' ')[0];
-   if(e)thanks(`Fatto, ${nm}! Il tuo posto è prenotato.`,`${e.t}: ti scriviamo su WhatsApp per confermare. Ora restano ${free(e)} posti. La donazione (${don} € a persona) si lascia in sala.`);
+   if(e)thanks(`Prenotazione fatta, ${nm}!`,`${e.t}: ti abbiamo mandato la mail di conferma a ${mail} con quando e dove ci vediamo. Grazie per la donazione!`);
    else thanks(`Fatto, ${nm}!`,`Sei in lista per ${s.t}: ti scriviamo appena c'è la data.`);
    clear();
-  }catch(x){$('err').textContent='Connessione assente, riprova tra poco.'}
-  finally{go.disabled=false;showLeft()}
+  }catch(x){$('err').textContent='Connessione assente, riprova tra poco.';go.textContent=tx}
+  finally{go.disabled=false;if(go.id==='fGo')showLeft()}
+  };
+  if(!e){await invia('');return}
+  // ultimo passo: la donazione, poi la prenotazione parte
+  const tot=don*posti,pay=$('pay');pay.textContent='';
+  const h=document.createElement('h3');h.textContent=`Ultimo passo: la donazione di ${tot} €`;
+  const p=document.createElement('p');p.textContent=`${don} € a persona${posti>1?` × ${posti} persone`:''}. Appena hai donato, conferma qui sotto: la prenotazione parte e ti arriva subito la mail con tutti i dettagli.`;
+  const row=document.createElement('div');row.className='row';
+  const ok=document.createElement('button');ok.type='button';ok.className='btn';ok.textContent='Ho donato, conferma la prenotazione';ok.disabled=true;
+  let metodo='';
+  if(PAYPAL){const pp=document.createElement('a');pp.className='btn alt';pp.target='_blank';pp.rel='noopener';pp.href=`https://paypal.me/${encodeURIComponent(PAYPAL)}/${tot}EUR`;pp.textContent=`Dona ${tot} € con PayPal`;pp.addEventListener('click',()=>{metodo='PayPal';ok.disabled=false});row.append(pp)}
+  pay.append(h,p,row);
+  if(IBAN){const d=document.createElement('details');const sm=document.createElement('summary');sm.textContent='Preferisci il bonifico?';const t=document.createElement('div');t.className='iban';t.style.marginTop='8px';
+   t.append(`Bonifico di ${tot} € a ${INTESTATARIO||'Combo Club'}, IBAN `);const c=document.createElement('code');c.textContent=IBAN;const b=document.createElement('button');b.type='button';b.textContent='Copia';b.onclick=()=>navigator.clipboard?.writeText(IBAN.replace(/\s/g,'')).then(()=>b.textContent='Copiato!').catch(()=>{});t.append(c,b,` causale "${e.t} - ${nome}".`);
+   d.addEventListener('toggle',()=>{if(d.open){if(!metodo||metodo==='Bonifico'){metodo='Bonifico'};ok.disabled=false}});d.append(sm,t);pay.append(d)}
+  const r2=document.createElement('div');r2.className='row';r2.style.marginTop='14px';
+  const back=document.createElement('button');back.type='button';back.className='chip';back.textContent='Modifica i dati';back.onclick=()=>showLeft();
+  r2.append(ok,back);pay.append(r2);
+  ok.onclick=()=>invia(metodo,ok);
+  $('fGo').style.display='none';pay.classList.add('on');pay.scrollIntoView({block:'nearest'});
   return;
  }
  let msg;
- if(e){const f=fmt(e.d);msg=`Ciao Combo Club! Vorrei prenotare: ${e.t} (${f.w} ${f.g} ${f.m}, ${e.ora}).\nNome: ${nome}\nCellulare: ${tel}\nPosti: ${posti}\nFascia d'età: ${$('fEta').value}\nDonazione: ${don} € a persona`;
+ if(e){const f=fmt(e.d);msg=`Ciao Combo Club! Vorrei prenotare: ${e.t} (${f.w} ${f.g} ${f.m}, ${e.ora}).\nNome: ${nome}\nCellulare: ${tel}\nEmail: ${mail}\nPosti: ${posti}\nDonazione: ${don} € a persona`;
   mine[e.id]=(mine[e.id]|0)+posti;try{localStorage.setItem('comboBooked',JSON.stringify(mine))}catch(x){}
   renderEv();fillSel();renderMatch()}
- else msg=`Ciao Combo Club! Avvisatemi quando esce la data di: ${s.t}.\nNome: ${nome}\nCellulare: ${tel}\nPersone: ${posti}\nFascia d'età: ${$('fEta').value}`;
+ else msg=`Ciao Combo Club! Avvisatemi quando esce la data di: ${s.t}.\nNome: ${nome}\nCellulare: ${tel}\nEmail: ${mail}\nPersone: ${posti}`;
  if($('fNote').value.trim())msg+=`\nNote: ${$('fNote').value.trim()}`;
  const d=$('done');d.classList.add('on');d.textContent='';
  const h=document.createElement('h3');h.textContent=`Grazie ${nome.split(' ')[0]}! Ci siamo quasi.`;
  const p=document.createElement('p');p.textContent=e?`Ultimo passo: inviaci la prenotazione per ${e.t} su WhatsApp e ti confermiamo ${posti===1?'il posto':'i '+posti+' posti'}. Ora restano ${free(e)} posti. La donazione (${don} € a persona) si lascia in sala.`:`Inviaci il messaggio su WhatsApp e sarai tra i primi a sapere la data di ${s.t}.`;
  const a=document.createElement('a');a.className='btn';a.textContent='Invia su WhatsApp';a.target='_blank';a.rel='noopener';a.href=`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
  d.append(h,p,a);d.scrollIntoView({block:'nearest'});
- ['fNome','fTel','fNote'].forEach(i=>$(i).value='');$('fPriv').checked=false;showLeft();
+ ['fNome','fTel','fMail','fNote'].forEach(i=>$(i).value='');$('fPriv').checked=false;showLeft();
 });
 /* proposte */
 $('ideas').addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;const[a,c]=b.textContent.split(' + ');$('pAtt').value=a;$('pCibo').value=c||'';$('pAtt').focus()});
